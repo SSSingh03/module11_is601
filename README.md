@@ -1,84 +1,90 @@
-# Module 10 - FastAPI Docker Application
+# Module 11 – Calculation Model with Validation and CI/CD
 
-## 📌 Project Overview
-This project is a Dockerized FastAPI application that integrates with a PostgreSQL database. It demonstrates building a backend API, containerizing it with Docker, and implementing CI/CD using GitHub Actions. The application allows users to be created and stored securely with hashed passwords.
+## Overview
+This project extends a FastAPI application by implementing a Calculation model using SQLAlchemy, validating input with Pydantic schemas, and integrating testing and CI/CD workflows.
 
----
-
-## 🚀 Features
-- FastAPI backend API
-- PostgreSQL database integration
-- SQLAlchemy ORM for database operations
-- Password hashing for security
-- Docker & Docker Compose setup
-- Automated testing with Pytest
-- CI/CD pipeline using GitHub Actions
-- Docker Hub image deployment
+The application supports basic arithmetic operations (Add, Subtract, Multiply, Divide) with proper validation and database integration.
 
 ---
 
-## 🛠️ Technologies Used
-- Python 3.10+
-- FastAPI
-- PostgreSQL
-- SQLAlchemy
-- Docker & Docker Compose
-- Pytest
-- GitHub Actions
+## Features
 
----
+### ✅ Calculation Model (SQLAlchemy)
+- Fields: `id`, `a`, `b`, `type`, `result`
+- Stored in PostgreSQL database
+- Supports persistence and querying
 
-## 📂 Project Structure
+### ✅ Pydantic Schemas
+- `CalculationCreate` for input validation
+- `CalculationRead` for output serialization
+- Prevents invalid operations (e.g., division by zero)
 
-module10_is601/
-│
-├── app/
-│ ├── auth/
-│ ├── models/
-│ ├── operations/
-│ ├── schemas/
-│ ├── config.py
-│ ├── database.py
-│ └── database_init.py
-│
-├── tests/
-│ ├── integration/
-│ └── unit/
-│
-├── docker-compose.yml
-├── Dockerfile
-├── main.py
-├── requirements.txt
-└── README.md
+### ✅ Factory Pattern
+- Handles operation selection (Add, Subtract, Multiply, Divide)
+- Keeps logic modular and extensible
 
+### ✅ User Authentication System
+- Password hashing using `passlib`
+- JWT token creation and verification
+- User registration and authentication
+- Validation for duplicate users and weak passwords
 
----
+### ✅ API Endpoints
+- `/add`, `/subtract`, `/multiply`, `/divide`
+- `/users/` for user creation
 
-## ⚙️ How to Run the Application
+### ✅ Testing
+- Unit tests for operations and validation
+- Integration tests for database and authentication
+- Core test suite passes successfully
 
-### 1. Clone the Repository
+Run tests locally:
 ```bash
-git clone https://github.com/SSSingh03/module10_is601.git
-cd module10_is601
-2. Run with Docker
+pytest -k "not e2e" -v
+CI/CD Pipeline
+
+GitHub Actions is configured to:
+
+Install dependencies
+Spin up PostgreSQL service
+Run tests automatically on push
+
+Workflow file:
+
+.github/workflows/test.yml
+Docker
+
+Build and run locally:
+
 docker compose up --build
-3. Access the API
-FastAPI Docs:
-http://localhost:8000/docs
-🧪 Running Tests
-Activate Virtual Environment (if using locally)
-python3 -m venv venv
-source venv/bin/activate
-Install Dependencies
-pip install -r requirements.txt
-Run Tests
-pytest -v
-🔁 CI/CD Pipeline
 
-This project uses GitHub Actions to:
+Docker Hub Repository:
 
-Run automated tests
-Build Docker images
-Push images to Docker Hub
-🐳 Docker Hub Repository
-https://hub.docker.com/r/ssingh1119/module10_is601
+https://hub.docker.com/r/ssingh1119/module11_is601
+Project Structure
+app/
+├── models/
+│   ├── user.py
+│   └── calculation.py
+├── schemas/
+│   ├── user.py
+│   └── calculation.py
+├── operations/
+│   └── calculation_factory.py
+├── auth/
+├── database.py
+├── main.py
+
+tests/
+├── unit/
+├── integration/
+└── e2e/
+Reflection
+
+In this module, I implemented a Calculation model using SQLAlchemy and added validation using Pydantic schemas. This helped ensure that only valid data is processed and stored, particularly for edge cases such as division by zero.
+
+I also implemented a factory pattern to organize calculation logic in a scalable way. This made it easier to manage different operation types while keeping the code modular.
+
+One of the main challenges was configuring the development environment, including Docker, PostgreSQL, and GitHub Actions. Debugging dependency issues and ensuring tests ran consistently in CI required careful setup of the workflow and requirements.
+
+Overall, this project improved my understanding of backend development, database integration, validation, testing, and CI/CD pipelines.
